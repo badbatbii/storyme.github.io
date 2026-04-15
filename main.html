@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이야기 만들기 - 네가 들려주는 이야기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-body">
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">📜 네가 들려주는 이야기</a>
+        <button id="theme-toggle" class="icon-btn">🌓</button>
+    </nav>
+
+    <main class="content-container">
+        <section class="input-section card">
+            <h2>이야기의 조각들</h2>
+            <div class="input-group">
+                <label for="background">어디에서 일어나는 일인가요?</label>
+                <input type="text" id="background" placeholder="예: 눈 내리는 숲, 오래된 도서관, 달빛 아래 바다">
+            </div>
+            <div class="input-group">
+                <label for="protagonist">누구의 이야기인가요?</label>
+                <input type="text" id="protagonist" placeholder="예: 어린 왕자, 이름 없는 여행자, 길고양이">
+            </div>
+            <div class="row">
+                <div class="input-group">
+                    <label for="style">들려줄 문체</label>
+                    <select id="style">
+                        <option value="classic">고전 문체</option>
+                        <option value="modern">현대 소설</option>
+                        <option value="poem">감성 시</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="length">이야기의 길이</label>
+                    <select id="length">
+                        <option value="short">짧은 이야기</option>
+                        <option value="medium" selected>보통 이야기</option>
+                        <option value="long">긴 이야기</option>
+                    </select>
+                </div>
+            </div>
+            <button id="generate-btn" class="primary-btn">오늘 들려줄 이야기</button>
+        </section>
+
+        <section id="result-section" class="result-section card hidden">
+            <div class="result-header">
+                <h3 id="result-title">📜 과거에서 온 이야기</h3>
+                <div class="action-btns">
+                    <button id="copy-btn" class="secondary-btn">복사하기</button>
+                    <button id="save-btn" class="secondary-btn">저장하기</button>
+                </div>
+            </div>
+            <div id="result-content" class="story-content"></div>
+            
+            <div class="regenerate-action">
+                <button id="regenerate-btn" class="text-btn">다시 쓰는 이야기</button>
+            </div>
+        </section>
+
+        <section class="library-section card">
+            <h2>나의 서재</h2>
+            <div id="library-list" class="library-list">
+                <p class="empty-msg">아직 저장된 이야기가 없습니다.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden">복사되었습니다.</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
